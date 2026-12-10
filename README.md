@@ -33,17 +33,22 @@ Tech work built by one person and run on my own servers, available at **[shop.sa
 
 ## 🏠 The Lab
 
+Around 90 self-hosted apps, all defined as code in a private infrastructure repo: one manifest and one runbook per app.
+
 | Layer | What runs there |
 | --- | --- |
 | **Compute** | Proxmox VE cluster with LXC containers and VMs |
-| **Storage** | TrueNAS SCALE backing Kubernetes persistent volumes |
-| **Orchestration** | Talos Linux Kubernetes run with GitOps, Rancher, plus Docker hosts via Portainer |
-| **Data & identity** | CloudNativePG databases, Authentik SSO |
-| **Edge** | Traefik reverse proxy, Cloudflare, WireGuard / Tailscale |
-| **Observability** | Prometheus, Loki and Grafana |
+| **Orchestration** | Talos Linux Kubernetes (immutable, API-driven, no SSH), Rancher, plus Docker hosts via Portainer |
+| **Storage** | TrueNAS SCALE serving persistent volumes over iSCSI/NFS through democratic-csi, with scheduled snapshots and database dumps |
+| **Networking** | MetalLB, Traefik reverse proxy, Cloudflare Tunnel, WireGuard / Tailscale, AdGuard / Pi-hole DNS |
+| **Data & identity** | CloudNativePG (PostgreSQL), Authentik SSO |
+| **Secrets** | SOPS + age for cluster secrets, Infisical with External Secrets Operator, nothing in plaintext in Git |
+| **Delivery** | Gitea with mirrors, Renovate dependency PRs, Keel image updates, in-cluster image builds |
+| **Observability** | Prometheus, Loki, Grafana, Uptime Kuma, ntfy alerts |
+| **Security** | Wazuh SIEM, CrowdSec synced to Cloudflare, Trivy image scanning, Kubernetes network policies, Pod Security admission |
 | **AI** | GPU node with Ollama, Open WebUI and ComfyUI |
-| **Automation** | n8n workflows, Discord bots, Home Assistant with Zigbee and ESP32 sensors |
-| **Security** | Wazuh SIEM, Pi-hole, automated image updates |
+| **Automation** | n8n workflows, Discord bots, Home Assistant with Zigbee and ESPHome sensors |
+| **Media & home** | Plex with the *arr stack, Paperless, Homebox, Karakeep, Obsidian |
 
 ---
 
@@ -89,7 +94,7 @@ Tech work built by one person and run on my own servers, available at **[shop.sa
 
 ![SQLite](https://img.shields.io/badge/sqlite-%2307405e.svg?style=plastic&logo=sqlite&logoColor=white)
 ![MySQL](https://img.shields.io/badge/mysql-%2300f.svg?style=plastic&logo=mysql&logoColor=white)
-![MicrosoftSQLServer](https://img.shields.io/badge/Microsoft%20SQL%20Sever-CC2927?style=plastic&logo=microsoft%20sql%20server&logoColor=white)
+![MicrosoftSQLServer](https://img.shields.io/badge/Microsoft%20SQL%20Server-CC2927?style=plastic&logo=microsoft%20sql%20server&logoColor=white)
 ![MariaDB](https://img.shields.io/badge/MariaDB-003545?style=plastic&logo=mariadb&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/postgresql-%23336791.svg?style=plastic&logo=postgresql&logoColor=white)
 ![InfluxDB](https://img.shields.io/badge/influxdb-%2300ADEF.svg?style=plastic&logo=influxdb&logoColor=white)
@@ -112,6 +117,9 @@ Tech work built by one person and run on my own servers, available at **[shop.sa
 ![Traefik](https://img.shields.io/badge/Traefik-%2324A1C1.svg?style=plastic&logo=traefik&logoColor=white)
 ![Git](https://img.shields.io/badge/git-%23F05033.svg?style=plastic&logo=git&logoColor=white)
 ![GitHub Actions](https://img.shields.io/badge/github%20actions-%232671E5.svg?style=plastic&logo=githubactions&logoColor=white)
+![Gitea](https://img.shields.io/badge/Gitea-34495E?style=plastic&logo=gitea&logoColor=white)
+![Renovate](https://img.shields.io/badge/Renovate-1A1F6C?style=plastic&logo=renovatebot&logoColor=white)
+![SOPS](https://img.shields.io/badge/SOPS%20%2B%20age-2E3440?style=plastic&logo=gnuprivacyguard&logoColor=white)
 
 ### 🖥️ OS, Virtualization & Homelab
 
@@ -131,6 +139,7 @@ Tech work built by one person and run on my own servers, available at **[shop.sa
 ![Grafana](https://img.shields.io/badge/grafana-F46800?style=plastic&logo=grafana&logoColor=white)
 ![Prometheus](https://img.shields.io/badge/prometheus-E6522C?style=plastic&logo=prometheus&logoColor=white)
 ![Loki](https://img.shields.io/badge/loki-0A0A0A?style=plastic&logo=loki&logoColor=white)
+![Uptime Kuma](https://img.shields.io/badge/Uptime%20Kuma-5CDD8B?style=plastic&logo=uptimekuma&logoColor=white)
 ![Zabbix](https://img.shields.io/badge/zabbix-DC382D?style=plastic&logo=zabbix&logoColor=white)
 
 ### 🌐 Networking, Security & IoT
@@ -147,6 +156,9 @@ Tech work built by one person and run on my own servers, available at **[shop.sa
 ![Authentik](https://img.shields.io/badge/Authentik-FD4B2D?style=plastic&logo=authentik&logoColor=white)
 ![ESPHome](https://img.shields.io/badge/ESPHome-000000?style=plastic&logo=esphome&logoColor=white)
 ![Wazuh](https://img.shields.io/badge/Wazuh-3595F9?style=plastic&logo=wazuh&logoColor=white)
+![CrowdSec](https://img.shields.io/badge/CrowdSec-1F2A44?style=plastic&logoColor=white)
+![Trivy](https://img.shields.io/badge/Trivy-1904DA?style=plastic&logo=trivy&logoColor=white)
+![Infisical](https://img.shields.io/badge/Infisical-000000?style=plastic&logo=infisical&logoColor=white)
 
 ### 🤖 AI & Automation
 
@@ -164,12 +176,12 @@ Tech work built by one person and run on my own servers, available at **[shop.sa
 ## 📊 GitHub Analytics
 
 <div align="center">
-  <img height="180em" src="https://github-stats-extended.vercel.app/api?username=TheInfamousToTo&show_icons=true&include_all_commits=true&count_private=true&theme=dark&bg_color=050a06&title_color=33ff66&icon_color=33ff66&text_color=c8f5d2&border_color=0f3a1c" />
-  <img height="180em" src="https://github-stats-extended.vercel.app/api/top-langs/?username=TheInfamousToTo&layout=compact&theme=dark&bg_color=050a06&title_color=33ff66&icon_color=33ff66&text_color=c8f5d2&border_color=0f3a1c" />
+  <img height="180" alt="GitHub stats" src="https://github-stats-extended.vercel.app/api?username=TheInfamousToTo&show_icons=true&include_all_commits=true&count_private=true&theme=dark&bg_color=050a06&title_color=33ff66&icon_color=33ff66&text_color=c8f5d2&border_color=0f3a1c" />
+  <img height="180" alt="Top languages" src="https://github-stats-extended.vercel.app/api/top-langs/?username=TheInfamousToTo&layout=compact&theme=dark&bg_color=050a06&title_color=33ff66&icon_color=33ff66&text_color=c8f5d2&border_color=0f3a1c" />
 </div>
 <br />
 <div align="center">
-  <img src="https://github-readme-streak-stats.herokuapp.com/?user=TheInfamousToTo&theme=dark&background=050a06&border=0f3a1c&ring=33ff66&fire=33ff66&currStreakLabel=33ff66&sideLabels=c8f5d2&dates=1f9e45&stroke=0f3a1c&currStreakNum=c8f5d2&sideNums=c8f5d2" />
+  <img alt="GitHub streak" src="https://github-readme-streak-stats.herokuapp.com/?user=TheInfamousToTo&theme=dark&background=050a06&border=0f3a1c&ring=33ff66&fire=33ff66&currStreakLabel=33ff66&sideLabels=c8f5d2&dates=1f9e45&stroke=0f3a1c&currStreakNum=c8f5d2&sideNums=c8f5d2" />
 </div>
 
 ---
@@ -217,16 +229,30 @@ Tech work built by one person and run on my own servers, available at **[shop.sa
 
 ## 🤝 Open Source Contributions
 
-I actively track and improve open-source repositories in the infrastructure and home lab space. Here are some key projects I've contributed to:
+Fixes and features I've sent upstream, mostly to self-hosted and homelab projects I run myself.
 
-| 🚩 Repository | 📝 My Contribution |
-| ------- | ----------- |
-| [**Dictionarry-Hub/profilarr**](https://github.com/Dictionarry-Hub/profilarr) | Fixed CI/CD GitHub Actions image pushing for `ghcr.io` deployments |
-| [**Zggis/plex-tvtime**](https://github.com/Zggis/plex-tvtime) | Implemented Discord notifications for application startup and user login events |
-| [**torikushiii/hoyolab-auto**](https://github.com/torikushiii/hoyolab-auto) | Added comprehensive file logging functionality and improved Docker containerization configuration |
-| [**roslovets/SP110E-HASS**](https://github.com/roslovets/SP110E-HASS) | Integrated and populated support/funding configurations |
-| [**invoicerr-app/invoicerr**](https://github.com/invoicerr-app/invoicerr) | Merged security dependency fixes for authentication and documentation ([#841](https://github.com/invoicerr-app/invoicerr/pull/841), [#921](https://github.com/invoicerr-app/invoicerr/pull/921)) |
-| [**harry0703/MoneyPrinterTurbo**](https://github.com/harry0703/MoneyPrinterTurbo) | Merged remediation of fixable Trivy high/critical findings in the CPU image ([#1729](https://github.com/harry0703/MoneyPrinterTurbo/pull/1729)) |
+### ✅ Merged
+
+| Repository | Contribution |
+| --- | --- |
+| [**blakeblackshear/frigate**](https://github.com/blakeblackshear/frigate) | Fixed spelling mistakes across the documentation ([#23380](https://github.com/blakeblackshear/frigate/pull/23380)) |
+| [**harry0703/MoneyPrinterTurbo**](https://github.com/harry0703/MoneyPrinterTurbo) | Remediated fixable Trivy high/critical findings in the CPU image ([#1729](https://github.com/harry0703/MoneyPrinterTurbo/pull/1729)) |
+| [**invoicerr-app/invoicerr**](https://github.com/invoicerr-app/invoicerr) | Security dependency fixes for authentication and documentation ([#841](https://github.com/invoicerr-app/invoicerr/pull/841), [#921](https://github.com/invoicerr-app/invoicerr/pull/921)) |
+| [**Dictionarry-Hub/profilarr**](https://github.com/Dictionarry-Hub/profilarr) | Fixed CI image pushes to `ghcr.io` by using the repository owner ([#562](https://github.com/Dictionarry-Hub/profilarr/pull/562)) |
+| [**torikushiii/hoyolab-auto**](https://github.com/torikushiii/hoyolab-auto) | File logging and Docker improvements ([#103](https://github.com/torikushiii/hoyolab-auto/pull/103)), discord.js and Node 22 upgrade ([#160](https://github.com/torikushiii/hoyolab-auto/pull/160)), optional self-hosted codes API ([#162](https://github.com/torikushiii/hoyolab-auto/pull/162)) |
+| [**Guillaume1868/tailscale_dashboard**](https://github.com/Guillaume1868/tailscale_dashboard) | Dashboard enhancements, UI improvements and CI/CD pipelines ([#2](https://github.com/Guillaume1868/tailscale_dashboard/pull/2)) |
+
+### 🔄 Open & Proposed
+
+| Repository | Contribution |
+| --- | --- |
+| [**we-promise/sure**](https://github.com/we-promise/sure) | Run AI features on a Claude subscription ([#4844](https://github.com/we-promise/sure/pull/4844)) and predict everyday spending on the Bills overview ([#4845](https://github.com/we-promise/sure/pull/4845)) |
+| [**roslovets/SP110E-HASS**](https://github.com/roslovets/SP110E-HASS) | Funding/support section and `FUNDING.yml` ([#11](https://github.com/roslovets/SP110E-HASS/pull/11)) |
+| [**YOURLS/YOURLS**](https://github.com/YOURLS/YOURLS) | Dark mode for the admin interface ([#4164](https://github.com/YOURLS/YOURLS/pull/4164)) |
+| [**usememos/memos**](https://github.com/usememos/memos) | Pagination for the `ListUsers` API ([#5975](https://github.com/usememos/memos/pull/5975)) |
+| [**torikushiii/hoyoverse-api**](https://github.com/torikushiii/hoyoverse-api) | Petit Planet codes and a Crimson Witch scraping fix ([#18](https://github.com/torikushiii/hoyoverse-api/pull/18)) |
+| [**Zggis/plex-tvtime**](https://github.com/Zggis/plex-tvtime) | Discord notifications for startup and login events ([#48](https://github.com/Zggis/plex-tvtime/pull/48)) |
+| [**awesome-selfhosted**](https://github.com/awesome-selfhosted/awesome-selfhosted-data) · [**awesome-docker**](https://github.com/veggiemonk/awesome-docker) | Listing submissions for plex-suggester, hub-helper and PiHoleVault |
 
 ---
 
